@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Portfolio Generator</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="nav"></div>
+  <main class="wrap page">
+    <h1 style="font-size:2rem">Admin</h1>
+    <div class="stats" id="stats"></div>
+
+    <section class="card" style="margin-bottom:18px">
+      <h2>Portfolios</h2>
+      <div class="scroll-x"><table id="pTable"></table></div>
+    </section>
+
+    <section class="card" style="margin-bottom:18px">
+      <h2>Users</h2>
+      <div class="scroll-x"><table id="uTable"></table></div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Templates</h2>
+        <div id="tList"></div>
+      </section>
+      <section class="card">
+        <h2>GitHub snapshot cache</h2>
+        <p class="muted">Snapshots are cached in memory (Caffeine) and in the database. Clear them to force the next generate or resync to call GitHub.</p>
+        <div class="row">
+          <button class="btn" id="clearMem" type="button">Clear memory cache</button>
+          <button class="btn danger" id="clearAll" type="button">Clear memory and database</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
