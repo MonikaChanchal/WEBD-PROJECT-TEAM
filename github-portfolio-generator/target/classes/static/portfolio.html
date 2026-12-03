@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/templates.css">
+  <style>
+    body { background: #fff; }
+    .pubbar { position: fixed; right: 14px; bottom: 14px; z-index: 30; display: flex; gap: 8px; }
+    .pubbar .btn { box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+    .notfound { max-width: 480px; margin: 18vh auto; text-align: center; padding: 0 20px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div class="pubbar hidden" id="pubbar">
+    <a class="btn primary" id="resumeBtn" href="#">Download résumé</a>
+    <a class="btn" href="/">Make your own</a>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/render.js"></script>
+  <script>
+    (async function () {
+      const parts = location.pathname.split('/').filter(Boolean);
+      const slug = parts[1] || '';
+      const root = document.getElementById('root');
+      try {
+        const p = await Api.get('/api/public/portfolios/' + encodeURIComponent(slug));
+        document.title = p.displayName + (p.headline ? ' - ' + p.headline : '');
+        const resume = '/u/' + encodeURIComponent(slug) + '/resume.pdf';
+        root.innerHTML = Render.portfolio(p, { resumeHref: resume });
+        const b = document.getElementById('resumeBtn');
+        b.href = resume;
+        document.getElementById('pubbar').classList.remove('hidden');
+      } catch (e) {
+        document.title = 'Portfolio not found';
+        root.innerHTML = '<div class="notfound"><h1>Portfolio not found</h1><p class="muted">' + UI.esc(e.message) +
+          '</p><a class="btn primary" href="/">Browse published portfolios</a></div>';
+      }
+    })();
+  </script>
+</body>
+</html>

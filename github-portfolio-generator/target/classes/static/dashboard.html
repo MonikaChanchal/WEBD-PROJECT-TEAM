@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My portfolios - Portfolio Generator</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="nav"></div>
+  <main class="wrap page stack">
+    <section class="card">
+      <h2>Generate a portfolio</h2>
+      <div class="row" style="align-items:flex-end">
+        <div class="field" style="flex:2;min-width:220px;margin:0"><label for="gh">GitHub username</label><input type="text" id="gh" placeholder="e.g. torvalds" autocomplete="off"></div>
+        <div class="field" style="flex:1;min-width:160px;margin:0"><label for="tpl">Template</label><select id="tpl"></select></div>
+        <button class="btn primary" id="gen" type="button">Generate</button>
+      </div>
+      <p class="hint">Already generated this username? It will be resynced instead, and your manual edits stay.</p>
+
+      <div id="jobPanel" class="hidden">
+        <div class="row between"><b id="jobTitle">Working</b><span class="muted small" id="jobPct">0%</span></div>
+        <div class="progress" id="jobBar"><div></div></div>
+        <div class="log" id="jobLog" aria-live="polite"></div>
+        <div id="jobReport"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>My portfolios</h2>
+      <div class="stack" id="list"><p class="muted">Loading...</p></div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

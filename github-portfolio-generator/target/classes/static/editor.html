@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor - Portfolio Generator</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/templates.css">
+</head>
+<body>
+  <div id="nav"></div>
+  <div class="editor-bar">
+    <div class="wrap">
+      <a class="btn small" href="/dashboard.html">Back</a>
+      <b id="barName">Loading...</b>
+      <span id="barStatus" class="badge draft">Draft</span>
+      <span class="slug">/u/<input type="text" id="slug" aria-label="Public address" spellcheck="false"></span>
+      <span class="hint" id="slugHint"></span>
+      <span style="flex:1"></span>
+      <span class="saving" id="saving"></span>
+      <button class="btn small" id="resumeBtn" type="button">Download résumé</button>
+      <a class="btn small hidden" id="viewBtn" target="_blank" rel="noopener" href="#">View live</a>
+      <button class="btn small primary" id="publishBtn" type="button">Publish</button>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="panel-col">
+      <section class="card">
+        <div class="row between"><h2 style="margin:0">GitHub sync</h2><span class="badge dim" id="aiBadge"></span></div>
+        <p class="muted small" id="syncInfo"></p>
+        <div class="row">
+          <button class="btn small" id="resync" type="button" title="Uses the cached snapshot while it is fresh">Resync (cache allowed)</button>
+          <button class="btn small" id="resyncFresh" type="button" title="Skips the cache and calls GitHub">Resync fresh</button>
+        </div>
+        <div id="syncPanel" class="hidden">
+          <div class="progress" id="syncBar"><div></div></div>
+          <div class="log" id="syncLog"></div>
+          <div id="syncReport"></div>
+        </div>
+        <p class="hint">Fields you edit are marked <span class="badge edited">edited</span> and are never overwritten by a resync. Order and hidden projects are kept too.</p>
+      </section>
+
+      <section class="card">
+        <h2>Profile</h2>
+        <div id="profile"></div>
+      </section>
+
+      <section class="card">
+        <h2>Template</h2>
+        <div class="tpl-pick" id="tplPick"></div>
+      </section>
+
+      <section class="card">
+        <div class="row between"><h2 style="margin:0">Projects</h2><span class="muted small">Drag the handle or use the arrows</span></div>
+        <p class="hint">Hidden projects stay in the editor but disappear from the page and the résumé.</p>
+        <div id="projects"></div>
+        <details style="margin-top:12px">
+          <summary style="cursor:pointer;font-weight:600">Add your own project</summary>
+          <div style="margin-top:12px">
+            <div class="field"><label for="np_title">Title</label><input type="text" id="np_title" maxlength="200"></div>
+            <div class="field"><label for="np_desc">Description</label><textarea id="np_desc" maxlength="1000"></textarea></div>
+            <div class="field"><label for="np_url">Link</label><input type="text" id="np_url" placeholder="https://"></div>
+            <div class="row">
+              <div class="field" style="flex:1"><label for="np_lang">Main language</label><input type="text" id="np_lang"></div>
+              <div class="field" style="flex:1"><label for="np_topics">Topics (comma separated)</label><input type="text" id="np_topics"></div>
+            </div>
+            <button class="btn primary" id="np_add" type="button">Add project</button>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="preview-col">
+      <div class="row between" style="margin-bottom:8px"><b>Live preview</b><span class="muted small">Updates as you type</span></div>
+      <div class="preview-frame" id="preview"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/render.js"></script>
+  <script src="/js/editor.js"></script>
+</body>
+</html>

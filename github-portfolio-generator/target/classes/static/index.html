@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Generator - GitHub username to portfolio and résumé</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="nav"></div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Your GitHub, turned into a portfolio and a one-page résumé</h1>
+        <p class="lead">Type a GitHub username. We read the public repositories, pick the six that show the most, write the copy, and give you a live editor to make it yours.</p>
+        <div class="cta">
+          <a class="btn primary" id="ctaStart" href="/login.html">Create your portfolio</a>
+          <a class="btn" href="#gallery">Browse published portfolios</a>
+        </div>
+      </div>
+      <div class="pipeline">
+        <b>What happens when you generate</b>
+        <ol>
+          <li><b>Fetch</b> all public repositories, languages and the READMEs that matter</li>
+          <li><b>Rank</b> them with a documented 100-point score and keep six</li>
+          <li><b>Write</b> a headline, summary and project blurbs (offline fallback built in)</li>
+          <li><b>Edit</b> live: reorder, hide, add your own projects, pick a template</li>
+          <li><b>Publish</b> at your own address and download the résumé PDF</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="gallery">
+      <h2>Published portfolios</h2>
+      <div class="grid" id="galleryGrid"><p class="muted">Loading...</p></div>
+    </section>
+
+    <section class="block">
+      <h2>Templates</h2>
+      <div class="grid" id="tplGrid"></div>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script>
+    UI.nav('gallery');
+    const s = Api.session();
+    if (s) { const c = document.getElementById('ctaStart'); c.textContent = 'Open my portfolios'; c.href = '/dashboard.html'; }
+
+    Api.get('/api/public/portfolios').then((list) => {
+      const g = document.getElementById('galleryGrid');
+      if (!list.length) {
+        g.innerHTML = '<div class="card"><p><b>Nothing published yet.</b></p><p class="muted">Sign in, generate a portfolio from a GitHub username and press Publish. It will appear here.</p></div>';
+        return;
+      }
+      g.innerHTML = list.map((p) =>
+        '<a class="card pcard" href="/u/' + encodeURIComponent(p.slug) + '">' +
+        (UI.safeUrl(p.avatarUrl) ? '<img src="' + UI.esc(p.avatarUrl) + '" alt="" referrerpolicy="no-referrer">' : '<span class="avatar"></span>') +
+        '<div><h3>' + UI.esc(p.displayName) + '</h3><div class="muted small">' + UI.esc(p.headline || '') + '</div>' +
+        '<div class="chips">' + (p.languages || []).slice(0, 4).map((l) => '<span class="chip">' + UI.esc(l.name) + '</span>').join('') +
+        '<span class="chip">' + p.viewCount + ' views</span></div></div></a>').join('');
+    }).catch((e) => { document.getElementById('galleryGrid').innerHTML = '<p class="muted">' + UI.esc(e.message) + '</p>'; });
+
+    Api.get('/api/templates').then((list) => {
+      document.getElementById('tplGrid').innerHTML = list.map((t) =>
+        '<div class="card tcard"><h3><span class="dot" style="background:' + UI.esc(t.accent || '#888') + '"></span>' + UI.esc(t.name) + '</h3><p class="muted">' + UI.esc(t.description) + '</p></div>').join('');
+    }).catch(() => {});
+  </script>
+</body>
+</html>
